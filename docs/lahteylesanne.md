@@ -282,7 +282,7 @@ MVP3 peab lisama olemasolevale töötlusmootorile:
 - administraatori võimaluse sulgeda konkreetne loengutöötlus soft delete'iga ilma sama kursuse teisi loenguid või submission'it sulgemata;
 - olemasoleva kursuse valimise nime järgi uute loengute lisamisel; valitud kursuse Echo360 URL loetakse andmebaasist, samas säilib eraldi võimalus sisestada uus URL;
 - aegunud sessiooniga kaitstud HTML-lehelt puhtale Google'i sisselogimisvaatele suunamise;
-- sisselogimiseta slaididega ühendatud valmis Markdowni ja selle piltide ZIP-paketi allalaadimise ainult konkreetse loengu väärtustatud `public_id` otselingi kaudu; avalikku linki ei saa luua enne selle tulemuse valmimist ning tööde nimekiri ei ole anonüümselt nähtav;
+- sisselogimiseta slaididega ühendatud valmis Markdowni ja selle piltide ZIP-paketi allalaadimise väärtustatud `public_id` lingi kaudu; avalikku linki ei saa luua enne selle tulemuse valmimist, veebiliidese tööde nimekiri ei ole anonüümselt nähtav ning avalik MCP kataloog loetleb kõik aktiivsed `public_id`-ga loengud;
 - ühise teenusekihi, mida kasutavad HTML-marsruudid ja mille peale lisatakse järgmises etapis JSON API.
 - loengu „Vaata” modalis Echo360 põhi- ja teisese videovoo võrdse suurusega sünkroonitud kuvamise ühe ühise juhtimisega; teisene video on vaigistatud ja eraldi mittejuhitav ning selle puudumisel kuvatakse põhivideo kahe video rea ühe veeru laiusega keskel;
 - video aja järgi aktiivse transkriptisegmendi nähtava helerohelise tausta ja rõhutatud ajamärgiga märkimise ning automaatse tekstijälgimise; käsitsi kerimine peatab automaatse kerimise, kuid mitte jooksva segmendi märkimist, ning „Jälgi teksti” taastab jooksva segmendi nähtavuse ja automaatse jälgimise; „Sulge video” peatab ja peidab mõlemad videod ning lõpetab jälgimise;

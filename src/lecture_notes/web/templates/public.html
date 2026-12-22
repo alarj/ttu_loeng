@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ t("public_page_title") }} — {{ t("app_name") }}{% endblock %}
+{% block content %}
+<section class="card public-info-card">
+  <h2 class="eyebrow public-page-heading">{{ t("public_page_title") }}</h2>
+  <p>
+    {{ t("public_agent_before") }}
+    <span class="copy-url">
+      <code>{{ base_url }}/mcp</code>
+      <button
+        class="copy-url-button"
+        type="button"
+        data-copy-text="{{ base_url }}/mcp"
+        data-copied-label="{{ t('mcp_url_copied') }}"
+        aria-label="{{ t('copy_mcp_url') }}"
+        title="{{ t('copy_mcp_url') }}"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+        </svg>
+      </button>
+    </span>.
+    {{ t("public_agent_after") }}
+  </p>
+  <p>
+    {{ t("public_human_before") }}
+    <a href="{{ base_url }}">{{ base_url }}</a>.
+    {{ t("public_human_after") }}
+  </p>
+  <p>
+    {{ t("public_download_before") }}
+    <a id="openPublicLecturesDialog" href="#publicLecturesDialog">{{ t("from_here") }}</a>.
+  </p>
+</section>
+
+<dialog id="publicLecturesDialog" class="public-lectures-dialog" aria-labelledby="publicLecturesDialogTitle">
+  <div class="transcript-dialog-head">
+    <h2 id="publicLecturesDialogTitle">{{ t("public_lectures") }}</h2>
+    <button id="closePublicLecturesDialog" class="secondary-button compact-view" type="button">{{ t("close") }}</button>
+  </div>
+  {% if course_groups %}
+  <div class="public-course-groups">
+    {% for group in course_groups %}
+    <section class="public-course-group">
+      <h3>{{ group.course_title }}</h3>
+      <ul class="public-lecture-list">
+        {% for lecture in group.lectures %}
+        <li class="public-lecture-row">
+          <div class="public-lecture-main">
+            <span>{{ lecture.title }}</span>
+            <a class="public-zip-link" href="{{ lecture.download_url }}">ZIP</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="history-empty">{{ t("no_public_lectures") }}</p>
+  {% endif %}
+</dialog>
+{% endblock %}

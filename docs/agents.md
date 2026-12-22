@@ -115,6 +115,7 @@ Koostaja: AI (OpenAI Codex), kasutaja juhiste järgi. Käesoleva dokumendi esime
 - [`docs/agents.md`](agents.md) — projekti siduvad tööreeglid.
 - [`docs/lahteylesanne.md`](lahteylesanne.md) — rakenduse eesmärk, ulatus ja vastuvõtukriteeriumid.
 - [`docs/tehniline_spek.md`](tehniline_spek.md) — tehniline arhitektuur, andmemudel, töövoog ja etapistus.
+- [`docs/mcp.md`](mcp.md) — avalike loengute MCP kataloogi, transkriptiressursi, ZIP-lingi ja cache'i kasutuse leping.
 - [`docs/mvp3_veeb_ja_ords.md`](mvp3_veeb_ja_ords.md) — MVP3 veebirakenduse, püsiva workeri, ORDS-i töölepingu ja mitme loengu kasutajavoo kinnitatud arhitektuur.
 - [`db/erd.md`](../db/erd.md) — MVP3 Oracle'i andmemudel, Mermaid ER-diagramm, tabelite veerud, seosed, soft delete ning ORDS-i ja rakenduse oleku piir.
 - [`db/schema/001_core_schema.sql`](../db/schema/001_core_schema.sql) — MVP3 Oracle'i sequence'ide, tabelite, seoste, unikaalsuste ja indeksite loomise skript.
@@ -139,6 +140,7 @@ Koostaja: AI (OpenAI Codex), kasutaja juhiste järgi. Käesoleva dokumendi esime
 - [`src/lecture_notes/asr_benchmark.py`](../src/lecture_notes/asr_benchmark.py) — ASR-i lukustatud kontrollkomplekti töötlus, kogu loengu ajastatud transkriptsioon, kvaliteedimõõdikud ja ressursimõõtmine.
 - [`src/lecture_notes/slides.py`](../src/lecture_notes/slides.py) — videokaadrite, OCR-i ja PDF-i praegune slaiditöötluse alus.
 - [`src/lecture_notes/web/app.py`](../src/lecture_notes/web/app.py) — FastAPI HTML-marsruudid, Google OAuth, rollikontroll ja allalaadimised.
+- [`src/lecture_notes/web/mcp_server.py`](../src/lecture_notes/web/mcp_server.py) — avalike loengute read-only MCP tööriistad ja transkriptiressurss.
 - [`src/lecture_notes/web/services.py`](../src/lecture_notes/web/services.py) — HTML-liidese ja tulevase JSON API ühine esituste, ORDS-i registreerimise ning tulemuste teenusekiht.
 - [`src/lecture_notes/web/database.py`](../src/lecture_notes/web/database.py) — Oracle'i ühenduste pool, lühikesed tehingud ja rakenduse hoidla.
 - [`src/lecture_notes/web/ords.py`](../src/lecture_notes/web/ords.py) — ORDS OAuth `client_credentials` klient ja järjekorra API adapter.

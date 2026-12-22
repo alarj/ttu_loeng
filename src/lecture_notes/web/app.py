@@ -25,8 +25,10 @@ from starlette.status import HTTP_303_SEE_OTHER
 from starlette.concurrency import run_in_threadpool
 
 from lecture_notes.web.database import OracleRepository
+from lecture_notes.web.mcp_server import create_mcp_server
 from lecture_notes.web.models import UploadInput, User
 from lecture_notes.web.ords import OrdsClient
+from lecture_notes.web.public_catalog import build_public_lecture_catalog
 from lecture_notes.web.services import ORIGINAL_TRANSCRIPT_VERSION_ID, LectureService, ValidationError
 from lecture_notes.web.settings import OrdsSettings, WebSettings
 from lecture_notes.web.storage import ObjectStorage
@@ -65,6 +67,7 @@ def create_app(
     _configure_web_logging()
     settings = app_settings or WebSettings.from_env()
     owns_repository = repository is None
+    mcp_http_app: Any
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -80,12 +83,23 @@ def create_app(
             slide_cache_max_age_seconds=settings.slide_cache_max_age_seconds,
             **({"echo_factory": echo_factory} if echo_factory else {}),
         )
-        yield
+        async with mcp_http_app.router.lifespan_context(mcp_http_app):
+            yield
         if owns_repository:
             app.state.repository.close()
 
     app = FastAPI(title="TTU loengutranskriptsioon", lifespan=lifespan)
     app.state.settings = settings
+    app.state.mcp_server = create_mcp_server(
+        lambda: app.state.service,
+        settings.base_url,
+    )
+    mcp_http_app = app.state.mcp_server.streamable_http_app(
+        streamable_http_path="/mcp",
+        json_response=True,
+        stateless_http=True,
+        host="0.0.0.0",
+    )
     app.add_middleware(
         SessionMiddleware,
         secret_key=settings.session_secret,
@@ -94,6 +108,18 @@ def create_app(
         https_only=True,
         max_age=12 * 60 * 60,
     )
+
+    @app.middleware("http")
+    async def redirect_browser_mcp(request: Request, call_next: Any) -> Response:
+        accepts_html = "text/html" in request.headers.get("accept", "").lower()
+        if (
+            request.method == "GET"
+            and request.url.path.rstrip("/") == "/mcp"
+            and accepts_html
+        ):
+            return RedirectResponse("/public", status_code=HTTP_303_SEE_OTHER)
+        return await call_next(request)
+
     app.mount("/static", StaticFiles(directory=str(PACKAGE_ROOT / "static")), name="static")
 
     async def current_user(request: Request) -> User:
@@ -175,6 +201,26 @@ def create_app(
             request,
             "course.html",
             context(request, user, course=course, lectures=lectures),
+        )
+
+    @app.get("/public", response_class=HTMLResponse)
+    async def public_catalog(request: Request) -> HTMLResponse:
+        lectures = await run_in_threadpool(request.app.state.service.list_public_lectures)
+        catalog = build_public_lecture_catalog(lectures, settings.base_url)
+        course_groups: list[dict[str, Any]] = []
+        for lecture in catalog:
+            course_title = lecture.course_title or translate("unnamed_course")
+            if not course_groups or course_groups[-1]["course_title"] != course_title:
+                course_groups.append({"course_title": course_title, "lectures": []})
+            course_groups[-1]["lectures"].append(lecture)
+        return TEMPLATES.TemplateResponse(
+            request,
+            "public.html",
+            context(
+                request,
+                course_groups=course_groups,
+                base_url=settings.base_url.rstrip("/"),
+            ),
         )
 
     @app.get("/api/auth/google/config")
@@ -661,6 +707,9 @@ def create_app(
             raise HTTPException(status.HTTP_409_CONFLICT, translate("not_ready")) from exc
         return _archive_response(archive)
 
+    # Keep this catch-all mount last so FastAPI's existing HTML and download
+    # routes retain precedence while the MCP sub-application serves /mcp.
+    app.mount("/", mcp_http_app, name="mcp")
     return app
 
 

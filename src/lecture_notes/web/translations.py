@@ -8,6 +8,9 @@ ET = {
     "footer_notice": "Kõik loengud ja nendes avaldatud materjalid kuuluvad Tallinna Tehnikaülikoolile ja / või loengu autorile.",
     "footer_notice2": "Loengute transkriptsioonid on loodud AI poolt TalTechNLP kõnetuvastusmudeliga loengusalvestiste heliribast. Loengute slaidid pärinevad loengute videost ja / või õppejõu jagatud materjalidest. Tekste ja slaide ei ole toimetatud.",
     "sign_in": "Logi Google'iga sisse",
+    "login_privacy1": "Kasutajate andmed, mis on saadud Google'ilt sisselogimise käigus, hoiab süsteem kõik endale. Neid ei jagata kellegagi ega kasutata ka turundusliku või muu spämmi saatmiseks. Küpsised võite, kui soovite, ise ära süüa, välja arvatud paar pisikest, mida rakendus vajab sessiooni hoidmiseks.",
+    "login_privacy2": "Lisaks võib teie veebilehitseja jätta oma mällu märkeid video vaatamise kohta, et saaksite hiljem poolelijäänut õigest kohast jätkata.",
+    "login_privacy3": "Kui eelnev ei sobi kokku teie põhimõtetega või te ei raatsi või ei taha seda rakendusele lubada, siis ärge jätkake!",
     "sign_out": "Logi välja",
     "signed_in_as": "Sisse logitud kasutajana",
     "jobs": "Loengutööd",
@@ -86,6 +89,18 @@ ET = {
     "no_selection": "Vali vähemalt üks saadaval oleva salvestisega loeng.",
     "invalid_upload": "Slaidifail peab olema PDF-, PPT- või PPTX-vormingus.",
     "public_intro": "See fail on avaldatud otselingiga. Tööde nimekiri nõuab sisselogimist.",
+    "public_page_title": "Avalikud loengud",
+    "public_agent_before": "Agentidele mõeldud MCP asub aadressil",
+    "public_agent_after": "Kui sul on mõni tuttav agent, mis oskab MCP-ga suhelda, saab see sealt lähteandmed näiteks konspekti koostamiseks.",
+    "public_human_before": "Inimestele mõeldud kasutajaliides asub aadressil",
+    "public_human_after": "Seal näed loenguid koos teksti ja slaididega ning saad transkriptsioone alla laadida.",
+    "public_download_before": "Mõnede loengute .md-vormingus transkriptsioonid koos slaididega saab ZIP-paketina alla laadida ka",
+    "from_here": "siit",
+    "public_lectures": "Avalikult jagatud loengud",
+    "no_public_lectures": "Ühtegi avalikult jagatud loengut ei ole.",
+    "unnamed_course": "Nimetu kursus",
+    "copy_mcp_url": "Kopeeri MCP aadress",
+    "mcp_url_copied": "MCP aadress kopeeritud",
 }
 
 

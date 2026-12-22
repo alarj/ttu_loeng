@@ -288,7 +288,7 @@ Sisselogitud `USER` näeb kõiki aktiivseid loengutöid ja võib nende valmis Ma
 
 Rakendus kasutab üht Oracle'i skeemikasutajat ja `python-oracledb` ühenduste pooli. ORDS-i järjekorra API kasutab rakendusepõhist OAuth `client_credentials` klienti; kliendi ID ja saladus on rakenduse `.env` failis ning neid ei kasutata rakenduse skeemi otseühenduseks. OAuthi access tokenit hoitakse ainult rakenduse mälus.
 
-`LECTURE_PROCESSINGS.public_id` on eraldi avaliku read-only jagamise tunnus. Kui väärtus on `NULL`, ei ole loeng avaliku lingiga kättesaadav. Teenusekiht lubab väärtuse määrata ainult siis, kui `slides/transcript_with_slides.md` on olemas. Väärtustatud UUID korral avaldab FastAPI selle slaididega ühendatud Markdown-tulemuse aadressil `/public/<public_id>/download`; aadress ei väljasta toortranskripti, ei kuva tööde nimekirja ega luba kirjutamistoiminguid.
+`LECTURE_PROCESSINGS.public_id` on eraldi avaliku read-only jagamise tunnus. Kui väärtus on `NULL`, ei ole loeng avaliku lingiga kättesaadav. Teenusekiht lubab väärtuse määrata ainult siis, kui `slides/transcript_with_slides.md` on olemas. Väärtustatud UUID korral avaldab FastAPI selle slaididega ühendatud Markdown-tulemuse aadressil `/public/<public_id>/download`; aadress ei väljasta toortranskripti ega luba kirjutamistoiminguid. Avalik MCP kataloog loetleb kõik aktiivsed väärtustatud `public_id`-ga loengud, kuid ei avalda taustatööde nimekirja.
 
 ## 10. Aeg, kustutamine ja audit
 

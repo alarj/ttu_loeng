@@ -56,6 +56,9 @@ class FakeRepository:
     def list_courses(self):
         return [self.course]
 
+    def list_public_lectures(self):
+        return [self.lecture] if self.lecture.public_id else []
+
     def get_course(self, canonical_section_id):
         if canonical_section_id != self.course.echo_canonical_section_id:
             raise KeyError(canonical_section_id)
@@ -141,6 +144,25 @@ class WebAppTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json(), {"enabled": True, "client_id": "client"})
 
+    def test_browser_mcp_navigation_redirects_to_public_page(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.make_client(Path(directory)) as client:
+                response = client.get(
+                    "/mcp",
+                    headers={"accept": "text/html,application/xhtml+xml"},
+                    follow_redirects=False,
+                )
+
+                self.assertEqual(response.status_code, 303)
+                self.assertEqual(response.headers["location"], "/public")
+
+                mcp_get = client.get(
+                    "/mcp",
+                    headers={"accept": "application/json"},
+                    follow_redirects=False,
+                )
+                self.assertNotEqual(mcp_get.status_code, 303)
+
     def test_google_profile_must_match_client_and_verified_email(self):
         valid = {
             "aud": "client",
@@ -204,6 +226,27 @@ class WebAppTests(unittest.TestCase):
                         archive.read("Testloeng/images/slide_001.png"),
                         b"public-slide",
                     )
+
+    def test_public_page_lists_shared_catalog_in_modal_with_zip_link(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.make_client(Path(directory)) as client:
+                client.app.state.repository.lecture.lecture_title = "1. Testloeng"
+                response = client.get("/public")
+
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("Agentidele mõeldud MCP", response.text)
+                self.assertNotIn('href="https://ttu-loeng.fun-o.eu/mcp"', response.text)
+                self.assertIn('data-copy-text="https://ttu-loeng.fun-o.eu/mcp"', response.text)
+                self.assertIn('aria-label="Kopeeri MCP aadress"', response.text)
+                self.assertIn('href="https://ttu-loeng.fun-o.eu"', response.text)
+                self.assertIn('id="openPublicLecturesDialog"', response.text)
+                self.assertIn('<dialog id="publicLecturesDialog"', response.text)
+                self.assertIn("Testkursus", response.text)
+                self.assertIn("Loeng 1 — Testloeng", response.text)
+                self.assertIn(
+                    'href="https://ttu-loeng.fun-o.eu/public/public-lecture-id/download"',
+                    response.text,
+                )
 
     def test_user_sees_all_jobs_but_cannot_open_admin_form(self):
         with tempfile.TemporaryDirectory() as directory:
