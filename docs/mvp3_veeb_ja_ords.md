@@ -38,7 +38,7 @@ Rakenduse Oracle'i püsiv andmemudel on failis [`../db/erd.md`](../db/erd.md). F
 - Brauserikasutaja autentimine toimub samal Google Identity Services ID-tokeni põhimõttel nagu serveri `fun-o.eu` ja `haldus` rakendustes; kohalikku kasutajanime ega parooli ei ole.
 - Esmakordne sisselogimine loob `USER` rolliga kasutaja ning `ADMIN` roll määratakse otse andmebaasis.
 - `USER` näeb ja laadib alla kõigi aktiivsete tööde valmis tulemusi; tööde esitamine ja avalike otselinkide haldamine nõuab `ADMIN` rolli.
-- Sisselogimata kasutaja saab slaididega ühendatud valmis Markdowni ja selle viidatud slaidipildid ZIP-paketina alla laadida ainult konkreetse väärtustatud `public_id` otselingiga ega näe tööde nimekirja. Avalikku linki saab lubada alles siis, kui `slides/transcript_with_slides.md` on olemas.
+- Sisselogimata kasutaja ei näe veebiliideses tööde nimekirja ning saab slaididega ühendatud valmis Markdowni ja selle viidatud slaidipildid ZIP-paketina alla laadida väärtustatud `public_id` lingiga. MVP8 avalik MCP kataloog loetleb teadlikult kõik aktiivsed `public_id`-ga loengud. Avalikku jagamist saab lubada alles siis, kui `slides/transcript_with_slides.md` on olemas.
 - Avalik aadress on `https://ttu-loeng.fun-o.eu` ning kasutatakse olemasolevat nginx veebiserverit.
 - DNS-kirje, nginxi HTTP→HTTPS suunamine, `ttu-loeng.fun-o.eu` nime sisaldav ühine TLS-sertifikaat ja HTTPS-pöördproksi konteinerile `ttu-loeng-web:8000` on seadistatud.
 

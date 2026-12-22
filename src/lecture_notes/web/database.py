@@ -373,6 +373,31 @@ class OracleRepository:
         self._attach_operations(lectures)
         return lectures
 
+    def list_public_lectures(self) -> list[Lecture]:
+        """List active lectures whose public sharing flag is enabled."""
+        with self._connection() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT lp.lecture_processing_id, lp.public_id, lp.submission_id,
+                       s.echo_canonical_section_id, s.course_title,
+                       lp.lecture_title, lp.echo_lesson_id,
+                       lp.lecture_start_at, lp.duration_seconds, lp.recording_status,
+                       lp.default_slides_operation_id,
+                       lp.created
+                  FROM lecture_processings lp
+                  JOIN submissions s ON s.submission_id = lp.submission_id
+                 WHERE lp.public_id IS NOT NULL
+                   AND lp.end_date IS NULL
+                   AND s.end_date IS NULL
+                 ORDER BY LOWER(s.course_title) NULLS LAST,
+                          lp.lecture_start_at NULLS LAST,
+                          LOWER(lp.lecture_title) NULLS LAST,
+                          lp.lecture_processing_id
+                """
+            )
+            rows = [_row(cursor, value) for value in cursor.fetchall()]
+        return [self._lecture(value) for value in rows if value is not None]
+
     def active_echo_lesson_ids(self, canonical_section_id: str) -> set[str]:
         with self._connection() as connection, connection.cursor() as cursor:
             cursor.execute(

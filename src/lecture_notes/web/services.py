@@ -433,11 +433,34 @@ class LectureService:
             return result
 
     def public_result(self, public_id: str) -> tuple[Lecture, Path]:
-        lecture = self.repository.get_public_lecture(public_id)
+        lecture = self.get_public_lecture(public_id)
         path = self.publishable_result_path(lecture)
         if path is None:
             raise KeyError(public_id)
         return lecture, path
+
+    def list_public_lectures(self) -> list[Lecture]:
+        return self.repository.list_public_lectures()
+
+    def get_public_lecture(self, public_id: str) -> Lecture:
+        return self.repository.get_public_lecture(public_id)
+
+    def public_transcript(self, public_id: str) -> str:
+        lecture, _ = self.public_result(public_id)
+        version = self.selected_slide_version(lecture)
+        if version is None:
+            raise KeyError(public_id)
+        return self.read_slide_markdown(lecture, version).decode("utf-8")
+
+    def public_slide_image(self, public_id: str, filename: str) -> Path:
+        lecture, _ = self.public_result(public_id)
+        version = self.selected_slide_version(lecture)
+        if version is None:
+            raise KeyError(public_id)
+        path = self.slide_image_path(lecture, filename, version)
+        if path is None:
+            raise KeyError((public_id, filename))
+        return path
 
     def download_archive(self, lecture_id: int, version_id: int | None = None) -> TranscriptArchive:
         lecture = self.repository.get_lecture(lecture_id)

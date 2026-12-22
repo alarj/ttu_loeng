@@ -443,6 +443,46 @@ document.addEventListener("DOMContentLoaded", () => {
   bindConfirmDialog("deleteLectureDialog", "openDeleteLectureDialog", "cancelDeleteLecture");
   bindConfirmDialog("reprocessSlidesDialog", "openReprocessSlidesDialog", "cancelReprocessSlides");
   bindConfirmDialog("defaultSlideVersionDialog", "openDefaultSlideVersionDialog", "cancelDefaultSlideVersion");
+  document.querySelectorAll("[data-copy-text]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = button.dataset.copyText || "";
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (_error) {
+        const textarea = document.createElement("textarea");
+        textarea.value = value;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+      }
+      const copiedLabel = button.dataset.copiedLabel;
+      if (copiedLabel) {
+        button.setAttribute("aria-label", copiedLabel);
+        button.setAttribute("title", copiedLabel);
+      }
+      button.classList.add("is-copied");
+      window.setTimeout(() => button.classList.remove("is-copied"), 1200);
+    });
+  });
+  const publicLecturesDialog = document.getElementById("publicLecturesDialog");
+  const openPublicLecturesDialog = document.getElementById("openPublicLecturesDialog");
+  const closePublicLecturesDialog = document.getElementById("closePublicLecturesDialog");
+  if (publicLecturesDialog && openPublicLecturesDialog && closePublicLecturesDialog) {
+    openPublicLecturesDialog.addEventListener("click", (event) => {
+      event.preventDefault();
+      publicLecturesDialog.showModal();
+      document.body.classList.add("modal-open");
+    });
+    closePublicLecturesDialog.addEventListener("click", () => publicLecturesDialog.close());
+    publicLecturesDialog.addEventListener("click", (event) => {
+      if (event.target === publicLecturesDialog) publicLecturesDialog.close();
+    });
+    publicLecturesDialog.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  }
   const originalVideoDialog = document.getElementById("originalVideoDialog");
   const openOriginalVideoDialog = document.getElementById("openOriginalVideoDialog");
   const closeOriginalVideoDialog = document.getElementById("closeOriginalVideoDialog");

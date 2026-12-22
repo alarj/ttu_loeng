@@ -119,6 +119,9 @@ class FakeRepository:
             raise KeyError(public_id)
         return self.public_lecture
 
+    def list_public_lectures(self):
+        return [self.public_lecture]
+
     def get_course(self, canonical_section_id):
         if canonical_section_id != self.course.echo_canonical_section_id:
             raise KeyError(canonical_section_id)
@@ -151,11 +154,21 @@ class FakeOrds:
         return {"job_id": 100 if values["operation_type"] == "asr" else 101}
 
 
+class CountingFileStorage(FileStorage):
+    def __init__(self, root: Path) -> None:
+        super().__init__(root)
+        self.read_file_calls: list[str] = []
+
+    def read_file(self, key: str, target: Path) -> None:
+        self.read_file_calls.append(key)
+        super().read_file(key, target)
+
+
 class LectureServiceTests(unittest.TestCase):
-    def service(self, root: Path, *, fail_asr: bool = False):
+    def service(self, root: Path, *, fail_asr: bool = False, storage=None):
         repository = FakeRepository()
         ords = FakeOrds(fail_asr)
-        service = LectureService(repository, ords, root, FileStorage(root))
+        service = LectureService(repository, ords, root, storage or FileStorage(root))
         service.resolve = lambda url: RESOLVER
         return service, repository, ords
 
@@ -310,6 +323,41 @@ class LectureServiceTests(unittest.TestCase):
             combined.write_text("combined", encoding="utf-8")
             _, path = service.public_result("public-id")
             self.assertEqual(path, combined.relative_to(root))
+
+    def test_public_transcript_and_slide_image_reuse_slide_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            storage = CountingFileStorage(root)
+            service, _, _ = self.service(root, storage=storage)
+            combined = root / "outputs/jobs/20/slides/41/transcript_with_slides.md"
+            combined.parent.mkdir(parents=True)
+            combined.write_text(
+                "# Avalik transkript\n\n![Slaid](images/slide_001.png)\n",
+                encoding="utf-8",
+            )
+            with zipfile.ZipFile(combined.parent / "images.zip", "w") as archive:
+                archive.writestr("images/slide_001.png", b"public-slide")
+
+            self.assertEqual(
+                service.public_transcript("public-id"),
+                "# Avalik transkript\n\n![Slaid](images/slide_001.png)\n",
+            )
+            first_reads = list(storage.read_file_calls)
+            self.assertEqual(
+                service.public_slide_image("public-id", "slide_001.png").read_bytes(),
+                b"public-slide",
+            )
+            self.assertEqual(
+                service.public_transcript("public-id"),
+                "# Avalik transkript\n\n![Slaid](images/slide_001.png)\n",
+            )
+
+            self.assertEqual(storage.read_file_calls, first_reads)
+            self.assertEqual(
+                first_reads.count("outputs/jobs/20/slides/41/transcript_with_slides.md"),
+                1,
+            )
+            self.assertEqual(first_reads.count("outputs/jobs/20/slides/41/images.zip"), 1)
 
     def test_download_archive_contains_named_markdown_and_referenced_images(self):
         with tempfile.TemporaryDirectory() as directory:

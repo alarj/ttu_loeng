@@ -67,6 +67,9 @@ a { color: #236d74; }
   border-radius: 12px;
 }
 .login-card { max-width: 520px; }
+.login-privacy { margin-top: 18px; color: var(--funo-muted); font-size: 13px; }
+.login-privacy p { margin: 0; }
+.login-privacy p + p { margin-top: 8px; }
 h2 { margin: 0 0 14px; font-size: 24px; line-height: 1.2; }
 .muted { color: var(--funo-muted); }
 label, dt { font-weight: 700; }
@@ -268,6 +271,47 @@ body.modal-open { overflow: hidden; }
 .dialog-select-label { margin: 14px 0 6px; font-size: 12px; }
 .confirm-dialog .dialog-select-label + select { width: 100%; }
 .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.public-info-card .public-page-heading { margin-bottom: 8px; font-size: 11px; line-height: 1.25; }
+.public-info-card p { max-width: 760px; margin: 7px 0; line-height: 1.4; }
+.copy-url { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; vertical-align: middle; }
+.copy-url code { color: var(--funo-accent); overflow-wrap: anywhere; font-family: inherit; font-weight: 700; }
+.copy-url-button {
+  width: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 4px;
+  border: 1px solid var(--funo-line);
+  border-radius: 6px;
+  background: transparent;
+  color: #236d74;
+}
+.copy-url-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.copy-url-button.is-copied { background: var(--funo-ok); color: #23652a; }
+.public-lectures-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px);
+  padding: 18px;
+  overflow: auto;
+  border: 0;
+  border-radius: 10px;
+  background: var(--funo-card);
+  color: var(--funo-ink);
+}
+.public-lectures-dialog::backdrop { background: rgb(15 23 42 / 65%); }
+.public-course-groups { display: grid; gap: 12px; margin-top: 12px; }
+.public-course-group h3 { margin: 0 0 3px; font-size: 13px; line-height: 1.25; }
+.public-lecture-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.public-lecture-row {
+  display: grid;
+  gap: 1px;
+  min-height: 26px;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.public-lecture-main { display: flex; min-width: 0; align-items: baseline; gap: 6px; }
+.public-lecture-main > span { min-width: 0; overflow-wrap: anywhere; }
+.public-zip-link { flex: 0 0 auto; font-size: 12px; font-weight: 700; }
 
 .lecture-choice.is-disabled { background: #f7f7f4; opacity: .7; }
 .submission-card { padding: 16px; font-size: 12px; }
@@ -331,6 +375,7 @@ dd { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
   .transcript-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .transcript-video-grid video { max-height: 24vh; }
   .original-video-dialog { width: calc(100vw - 16px); padding: 10px; }
+  .public-lectures-dialog { width: calc(100vw - 16px); padding: 12px; }
   .markdown-viewer { padding: 10px; font-size: 13px; }
   .markdown-viewer img { max-width: min(180px, 100%); }
   .markdown-viewer img.is-expanded { max-width: 100%; }
